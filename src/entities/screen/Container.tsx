@@ -17,12 +17,12 @@ export const NoticeContainer = styled.div<{isNotice: boolean}>`
     top: 50%;
     align-items: center;
     padding: 10px;
-    background-color: #fff6d3ff;
+    background-color: black;
     color: black;
     width: 50%;
     min-height: 200px;
     left: 20%;
-    border: 2px solid #ffec99;
+    border: 2px solid red;
     border-radius: 10px;
     font-size: 1.2rem;
     font-weight: bold;

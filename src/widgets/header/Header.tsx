@@ -10,7 +10,7 @@ const calculateDday = (targetDate: string) => {
     const now = new Date();
     const target = new Date(targetDate);
     const diffTime = target.getTime() - now.getTime() - 24*60*60*1000;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     return diffDays >= 0 ? `D-${diffDays}` : `D+${Math.abs(diffDays)}`;
 };
 

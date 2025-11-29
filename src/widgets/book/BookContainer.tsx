@@ -16,7 +16,7 @@ export const BookContainer = ( {isBookOpen, handleNavigateWithAnimation} : BookP
                 <LeftPanel>
                     <br />
                     ❤️기록 보관소💕
-                    <Image src="/images/pokemon.png" alt="pokemon" />
+                    <PolaroidImage src="/images/pokemon.png" alt="pokemon" />
                 </LeftPanel>
                 <PostitContainer
                     top="260px"
@@ -63,6 +63,26 @@ export const BookContainer = ( {isBookOpen, handleNavigateWithAnimation} : BookP
     )
 }
 
+const PolaroidImage = styled.img`
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 8px solid #fff;
+    border-bottom: 25px solid #fff; // 폴라로이드 느낌
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transform: rotate(-5deg);
+    position: absolute;
+    transition: transform 0.3s;
+    top: 170px;
+    &:hover {
+        transform: rotate(0deg) scale(1.05);
+    }
+    @media (max-width: 768px) {
+        width: 120px;
+        top: 100px;
+    }
+`;
+
 
 const Book = styled.div`
     position: absolute;
@@ -83,18 +103,6 @@ const Book = styled.div`
             transform: translateY(0px) scaleX(0.1) rotateY(90deg);
             opacity: 0;
         }
-    }
-`;
-const Image = styled.img`
-    width: 220px;
-    border-radius: 12px;
-    top: 170px;
-    transform: rotate(-5deg);
-    border: 2px solid rgba(70, 70, 70, 0.2);
-    position: absolute;
-    @media (max-width: 768px) {
-        width: 120px;
-        top: 100px;
     }
 `;
 const BookBack = styled.div`

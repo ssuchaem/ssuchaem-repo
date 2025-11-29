@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import styled from "@emotion/styled";
-import { BookContainer, GeminiContainer, Header } from "@/widgets";
+import { BookContainer, ChristmasTree, GeminiContainer, Header } from "@/widgets";
 import { useNavigate } from "react-router-dom";
 import { Stack } from "@/widgets/image/Stack";
 import { EventContainer } from "@/widgets/event/EventContainer";
 import { AnimatedSection, NoticeContainer } from "@/entities";
 
-const images = ["/images/100.jpeg", "/images/200.jpeg", "/images/300.jpeg", "/images/365.jpeg", "/images/400.jpeg"];
+const images = ["/images/100.jpeg", "/images/200.jpeg", "/images/300.jpeg", "/images/365.jpeg", "/images/400.jpeg", "/images/date/1/3.jpg"];
 
 const HomePage = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -16,7 +16,7 @@ const HomePage = () => {
     const startX = useRef(0);
     const currentX = useRef(0);
     const [isBookOpen, setIsBookOpen] = useState(false);
-    const [isNotice, setIsNotice] = useState(false);
+    const [isNotice, setIsNotice] = useState(true);
     
     const handleNavigateWithAnimation = (url: string) => {
         setIsBookOpen(true);
@@ -84,13 +84,14 @@ const HomePage = () => {
             <MainContainer onClick={() => setIsNotice(false)}>
                 <GeminiContainer />
                 <NoticeContainer isNotice={isNotice}>
-                    채민이 키우기 너무 힘들다...
+                    <ChristmasTree />
                 </NoticeContainer>
                 <AnimatedSection>
                     <Stack
                         images={images}
                         activeIndex={activeIndex}
                         containerRef={containerRef}
+                        onIndexChange={(index) => setActiveIndex(index)}
                     />
                 </AnimatedSection>
                 <AnimatedSection>
